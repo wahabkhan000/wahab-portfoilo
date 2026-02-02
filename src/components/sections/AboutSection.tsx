@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { GraduationCap, BookOpen, Code, Brain } from "lucide-react";
+import { GraduationCap, BookOpen, Code, Brain, ChefHat } from "lucide-react";
 import { profileData } from "@/data/profileData";
 import profilePhoto from "@/assets/profile-photo.png";
 
@@ -9,6 +9,12 @@ const skills = [
   { icon: BookOpen, label: "Analytical Skills" },
   { icon: GraduationCap, label: "Academic Excellence" },
 ];
+
+const hobbyIcons: Record<string, React.ComponentType<{ className?: string }>> = {
+  ChefHat,
+  Code,
+  BookOpen,
+};
 
 export const AboutSection = () => {
   return (
@@ -108,6 +114,35 @@ export const AboutSection = () => {
                     </p>
                   </motion.div>
                 ))}
+              </div>
+            </div>
+
+            {/* Hobbies */}
+            <div className="mt-8">
+              <h3 className="font-display text-xl font-semibold text-primary mb-4">
+                Hobbies & Interests
+              </h3>
+              <div className="flex flex-wrap gap-4">
+                {profileData.hobbies.map((hobby, index) => {
+                  const IconComponent = hobbyIcons[hobby.icon];
+                  return (
+                    <motion.div
+                      key={hobby.name}
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.3, delay: index * 0.1 }}
+                      viewport={{ once: true }}
+                      className="flex items-center gap-3 px-5 py-3 bg-card border border-border rounded-lg shadow-sm hover:shadow-md transition-shadow"
+                    >
+                      {IconComponent && (
+                        <IconComponent className="w-5 h-5 text-accent" />
+                      )}
+                      <span className="text-sm font-medium text-foreground">
+                        {hobby.name}
+                      </span>
+                    </motion.div>
+                  );
+                })}
               </div>
             </div>
 
