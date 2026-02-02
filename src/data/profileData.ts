@@ -127,6 +127,12 @@ Currently pursuing my education with a focus on research and innovation, I am co
     ],
   },
   
+  hobbies: [
+    { name: "Cooking", icon: "ChefHat" },
+    { name: "Programming", icon: "Code" },
+    { name: "Book Reading", icon: "BookOpen" },
+  ],
+  
   languages: [
     { name: "Urdu", level: "Native" },
     { name: "English", level: "C1 (Advanced)" },
